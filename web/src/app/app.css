@@ -1,0 +1,11 @@
+.navbar { min-height: 4rem; }
+.logo-font { font-size: 1.3rem; }
+
+#headerBackground {
+  background: #1a1a1a url('/backgrounfimg.jpg') center;
+  background-size: cover;
+  opacity: 0.9;
+  margin: 0;
+  height: 35vh;
+  width: 100%;
+}

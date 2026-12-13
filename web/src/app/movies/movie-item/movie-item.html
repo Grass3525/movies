@@ -1,0 +1,40 @@
+<div class="card w-100">
+  <div class="card-body">
+    <div class="d-flex justify-content-between align-items-start">
+      <div>
+        <h3 class="card-title h5">{{ movie().title }}</h3>
+        @if (movie().subtitle) {
+          <h4 class="h6 text-muted">{{ movie().subtitle }}</h4>
+        }
+      </div>
+
+      @if (isOwner()) {
+        <div class="dropdown">
+          <button class="btn" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <span class="fa-solid fa-ellipsis-vertical"></span>
+          </button>
+          <ul class="dropdown-menu">
+            <li>
+              <button class="dropdown-item" data-bs-toggle="modal"
+                      data-bs-target="#movieModal" (click)="onEdit()">
+                <span class="fa-solid fa-pen"></span> Edit
+              </button>
+            </li>
+            <li>
+              <button class="dropdown-item" (click)="onDelete()">
+                <span class="fa-solid fa-trash"></span> Delete
+              </button>
+            </li>
+          </ul>
+        </div>
+      }
+    </div>
+
+    <p class="mb-1"><small>Director: {{ movie().director }}</small></p>
+    <p class="card-text text-break">{{ movie().description }}</p>
+
+    @for (name of channelNames(); track name) {
+      <span class="badge bg-danger me-1">{{ name }}</span>
+    }
+  </div>
+</div>

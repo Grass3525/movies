@@ -1,0 +1,32 @@
+<div class="container-fluid mt-3 mb-3">
+  <div class="shadow p-4 rounded">
+    <div class="d-flex justify-content-between align-items-center">
+      <h2 class="fw-bold">Film</h2>
+      <button type="button" class="btn btn-warning rounded-circle"
+              data-bs-toggle="modal" data-bs-target="#movieModal"
+              (click)="startCreate()" title="Add movie">
+        <span class="fa-solid fa-plus"></span>
+      </button>
+    </div>
+    <hr />
+
+    <div class="movie-container">
+      @for (movie of movieList(); track movie.id) {
+      <app-movie-item
+        [movie]="movie"
+        [channels]="channelList()"
+        (editMovie)="startEdit($event)"
+        (deleteMovie)="onDeleteMovie($event)">
+      </app-movie-item>
+      } @empty {
+        <p>No movies found</p>
+      }
+    </div>
+  </div>
+</div>
+
+<app-movie-modal
+  [channelList]="channelList()"
+  [movie]="editing()"
+  (save)="onSave($event)">
+</app-movie-modal>
